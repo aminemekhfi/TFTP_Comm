@@ -14,7 +14,8 @@
 int main(void)
 {
     int sock = net_create_udp_socket();
-    if (sock < 0) {
+    if (sock < 0) 
+    {
         perror("socket");
         return 1;
     }
@@ -25,17 +26,19 @@ int main(void)
     serveur.sin_port = htons(PORT);
     serveur.sin_addr.s_addr = INADDR_ANY;
 
-    if (bind(sock, (struct sockaddr *)&serveur, sizeof(serveur)) < 0) {
+    if (bind(sock, (struct sockaddr *)&serveur, sizeof(serveur)) < 0) 
+    {
         perror("bind");
         close(sock);
         return 1;
     }
 
     char cwd[PATH_MAX];
-getcwd(cwd, sizeof(cwd));
-printf("📁 CWD serveur = %s\n", cwd);
+    
+    getcwd(cwd, sizeof(cwd));
+    printf("CWD serveur = %s\n", cwd);
 
-    printf("📡 Serveur en écoute sur le port %d\n", PORT);
+    printf("Serveur en écoute sur le port %d\n", PORT);
 
 
     while (1) {
@@ -43,9 +46,9 @@ printf("📁 CWD serveur = %s\n", cwd);
         socklen_t len = sizeof(client);
         char buffer[BUF_SIZE];
 
-        ssize_t r = recvfrom(sock, buffer, sizeof(buffer), 0,
-                             (struct sockaddr *)&client, &len);
-        if (r < 0) {
+        ssize_t r = recvfrom(sock, buffer, sizeof(buffer), 0, (struct sockaddr *)&client, &len);
+        if (r < 0) 
+        {
             perror("recvfrom");
             continue;
         }
@@ -53,10 +56,7 @@ printf("📁 CWD serveur = %s\n", cwd);
         char ip[INET_ADDRSTRLEN];
         inet_ntop(AF_INET, &client.sin_addr, ip, sizeof(ip));
 
-        printf("📥 Requête reçue de %s:%d (%ld octets)\n",
-               ip,
-               ntohs(client.sin_port),
-               r);
+        printf("Requête reçue de %s:%d (%ld octets)\n", ip, ntohs(client.sin_port), r);
 
         tftp_server_handle(sock, buffer, r, &client);
     }

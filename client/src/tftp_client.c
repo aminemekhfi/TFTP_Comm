@@ -18,12 +18,12 @@ size_t tftp_build_rrq(char *buffer, const char *filename)
     strcpy(buffer + pos, "octet");
     pos += strlen("octet") + 1;
 
-    return pos; // taille totale du paquet
+    return pos; // retouuurner taille totale du paquet
 }
 
 size_t tftp_build_ack(char *buffer, uint16_t block)
 {
-    uint16_t opcode = htons(4); // ACK
+    uint16_t opcode = htons(4); 
     uint16_t b = htons(block);
 
     memcpy(buffer, &opcode, 2);
@@ -34,7 +34,7 @@ size_t tftp_build_ack(char *buffer, uint16_t block)
 
 size_t tftp_build_wrq(char *buffer, const char *filename)
 {
-    uint16_t opcode = htons(2); // WRQ
+    uint16_t opcode = htons(2); 
     size_t pos = 0;
 
     memcpy(buffer + pos, &opcode, 2);
