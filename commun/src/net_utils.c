@@ -12,7 +12,7 @@ int net_create_udp_socket(void)
 {
     int sock = socket(AF_INET, SOCK_DGRAM, 0);
 
-    if(sock < 1)
+    if(sock < 0)
     {
         perror("socket(AF_INT, SOCK_DGRAM) à échoué");
         return -1;
